@@ -1,0 +1,70 @@
+<header class="top"><div class="wrap">
+  <div class="brand">SOS Giải Mã</div><p class="tagline">Đọc vị ý ngầm sau tin nhắn. Giữ cái đầu lạnh và lòng tự trọng.</p>
+  <button class="pill" id="fortuneBtn">🔮 Rút quẻ hôm nay</button>
+  <button class="icon-btn" id="themeBtn" aria-label="Đổi chế độ sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<main class="wrap">
+  <section class="ctx card" aria-label="Thiết lập nhanh">
+    <div class="ctx-row"><div class="ctx-l">Giọng văn</div><div class="seg voice" data-k="voice">
+      <button class="chip" data-v="savage">😈 Bạn thân mỏ hỗn<small>Phũ cực mạnh</small></button><button class="chip" data-v="calm">🧘 Quân sư điềm tĩnh<small>Phân tích tâm lý</small></button></div></div>
+    <div class="ctx-row"><div class="ctx-l">Vai vế</div><div class="seg" data-k="role">
+      <button class="chip" data-v="mf">Nam giải mã Nữ</button><button class="chip" data-v="fm">Nữ giải mã Nam</button></div></div>
+    <div class="ctx-row"><div class="ctx-l">Xưng hô (bạn – họ)</div><div class="seg" data-k="xh">
+      <button class="chip" data-v="anh-em">Anh – Em</button><button class="chip" data-v="em-anh">Em – Anh</button><button class="chip" data-v="to-cau">Tớ – Cậu</button><button class="chip" data-v="minh-ban">Mình – Bạn</button></div></div>
+    <div class="ctx-row"><div class="ctx-l">Thái độ dạo này</div><div class="seg" data-k="tone">
+      <button class="chip" data-v="warm">Nhiệt tình vãi 🔥</button><button class="chip" data-v="normal">Bình bình 😐</button><button class="chip" data-v="cold">Lạnh như tiền 🧊</button></div></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabA" data-mode="A">💬 Họ vừa nhắn gì?</button>
+    <button class="tab" role="tab" id="tabB" data-mode="B">🧊 Họ im lặng rồi!</button>
+  </div>
+
+  <section id="modeA">
+    <div class="card">
+      <button class="btn paste block" id="pasteBtn">📋 Dán đoạn chat vừa copy</button>
+      <textarea id="msg" placeholder="Ném tin nhắn của họ vào đây 👇" maxlength="2000" style="margin-top:10px" aria-label="Tin nhắn của họ"></textarea>
+      <p class="hint">Copy dính giờ, tên nick từ Messenger, Zalo, IG cũng được. App tự lọc và lấy câu cuối của họ. Mô tả hành động cũng được, ví dụ "thả tim tin nhắn cuối".</p>
+      <p class="focus-note" id="focusNote" hidden></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary block" id="decodeBtn">Bóc trần sự thật ⚡</button></div>
+      <div class="tone" id="toneAsk" hidden>
+        <p><b>Câu này lạ, chưa khớp mẫu nào.</b> Đọc xong bạn thấy nó:</p>
+        <div class="row">
+          <button class="btn" data-g="refuse">🥶 Lạnh, né tránh</button>
+          <button class="btn" data-g="flirt">🥰 Ấm, thân thiết</button>
+          <button class="btn" data-g="vague">🌫️ Lấp lửng, khó hiểu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modeB" hidden>
+    <div class="ghosts" id="ghosts"></div>
+  </section>
+
+  <div id="result" aria-live="polite"></div>
+
+  <section class="sec" id="libSec">
+    <div class="sec-h"><h3>Kho câu kinh điển</h3><span id="libCount"></span></div>
+    <div class="seg" id="tags"></div>
+    <div class="lib" id="lib"></div>
+  </section>
+
+  <p class="disc">Công cụ tham khảo dựa trên mẫu câu phổ biến, không đọc được suy nghĩ thật của ai. Hành động của họ trong 48 giờ tới đáng tin hơn mọi phân tích. Mỏ hỗn là để bạn tỉnh, không phải để chửi ai. Không ép, không năn nỉ, không thao túng người đã nói không.</p>
+</main>
+
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet-h"><h3 id="modalTitle">Gửi Hội đồng bạn thân</h3><button class="icon-btn" data-close aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="prev" id="prev"></div>
+  <p class="edit-hint">✏ Bấm vào câu "Dịch sang tiếng người" hoặc con dấu để tự chế chữ</p>
+  <div class="row" style="margin-top:10px"><button class="btn" id="cardTheme" style="flex:0 0 auto">◐ Nền</button><button class="btn primary" id="saveBtn" style="flex:1">📸 Lưu ảnh gửi Hội đồng bạn thân</button></div>
+  <div id="out"></div>
+</div></div>
+
+<div class="modal" id="fmodal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <div class="sheet-h"><h3 id="fTitle">🔮 Quẻ nhắn tin hôm nay</h3><button class="icon-btn" data-close aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fcard" id="fcard"><div class="fin"><div class="fface fback">🔮<small>CHẠM ĐỂ LẬT</small></div><div class="fface ffront"><div class="fl" id="fDate">QUẺ HÔM NAY</div><p id="fText"></p></div></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn block" id="fAgain">Rút quẻ khác</button><button class="btn primary block" id="fCopy">Copy quẻ</button></div>
+  <p class="foot">Chỉ để vui. Vũ trụ không chịu trách nhiệm cho tin nhắn bạn gửi.</p>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
