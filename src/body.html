@@ -7,6 +7,8 @@
   <section class="ctx card" aria-label="Thiết lập nhanh">
     <div class="ctx-row"><div class="ctx-l">Giọng văn</div><div class="seg voice" data-k="voice">
       <button class="chip" data-v="savage">😈 Bạn thân mỏ hỗn<small>Phũ cực mạnh</small></button><button class="chip" data-v="calm">🧘 Quân sư điềm tĩnh<small>Phân tích tâm lý</small></button></div></div>
+    <div class="ctx-row" id="aiRow" hidden><div class="ctx-l">Phân tích sâu bằng AI</div><div class="seg" data-k="ai">
+      <button class="chip" data-v="on">🤖 Bật Gemini</button><button class="chip" data-v="off">⚡ Chỉ offline</button></div></div>
     <div class="ctx-row"><div class="ctx-l">Vai vế</div><div class="seg" data-k="role">
       <button class="chip" data-v="mf">Nam giải mã Nữ</button><button class="chip" data-v="fm">Nữ giải mã Nam</button></div></div>
     <div class="ctx-row"><div class="ctx-l">Xưng hô (bạn – họ)</div><div class="seg" data-k="xh">
@@ -27,6 +29,8 @@
       <p class="hint">Copy dính giờ, tên nick từ Messenger, Zalo, IG cũng được. App tự lọc và lấy câu cuối của họ. Mô tả hành động cũng được, ví dụ "thả tim tin nhắn cuối".</p>
       <p class="focus-note" id="focusNote" hidden></p>
       <div class="row" style="margin-top:10px"><button class="btn primary block" id="decodeBtn">Bóc trần sự thật ⚡</button></div>
+      <div class="ctx-l" style="margin-top:16px">📱 Hoặc chọn nhanh tín hiệu MXH</div>
+      <div class="seg mxh" id="mxh"></div>
       <div class="tone" id="toneAsk" hidden>
         <p><b>Câu này lạ, chưa khớp mẫu nào.</b> Đọc xong bạn thấy nó:</p>
         <div class="row">
@@ -44,13 +48,8 @@
 
   <div id="result" aria-live="polite"></div>
 
-  <section class="sec" id="libSec">
-    <div class="sec-h"><h3>Kho câu kinh điển</h3><span id="libCount"></span></div>
-    <div class="seg" id="tags"></div>
-    <div class="lib" id="lib"></div>
-  </section>
 
-  <p class="disc">Công cụ tham khảo dựa trên mẫu câu phổ biến, không đọc được suy nghĩ thật của ai. Hành động của họ trong 48 giờ tới đáng tin hơn mọi phân tích. Mỏ hỗn là để bạn tỉnh, không phải để chửi ai. Không ép, không năn nỉ, không thao túng người đã nói không.</p>
+  <p class="disc">Công cụ tham khảo dựa trên mẫu câu phổ biến, không đọc được suy nghĩ thật của ai. Hành động của họ trong 48 giờ tới đáng tin hơn mọi phân tích. Mỏ hỗn là để bạn tỉnh, không phải để chửi ai. Khi bật Gemini, tin nhắn bạn dán được gửi tới Google Gemini để phân tích; tắt đi thì mọi thứ chỉ chạy trên máy bạn. Không ép, không năn nỉ, không thao túng người đã nói không.</p>
 </main>
 
 <div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

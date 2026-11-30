@@ -1,5 +1,12 @@
 # CHANGELOG · SOS Giải Mã
 
+## v4.1 · 30/11/2026
+- Bỏ Kho câu kinh điển (danh sách 64 câu). Bộ giải mã vẫn dùng toàn bộ kho câu ở nền.
+- Giữ 6 nút chọn nhanh tín hiệu MXH ngay dưới ô nhập.
+- Nối Gemini: `api/decode.js` (Vercel serverless), key ở biến môi trường, trả JSON khớp giao diện (đèn, %, dịch 2 giọng, con dấu, 3×3 câu trả lời).
+- Dự phòng offline khi không có key, lỗi, hết quota, timeout. Giới hạn tần suất theo IP. Nút bật/tắt Gemini, ghi rõ tin nhắn sẽ gửi tới Google khi bật.
+- Test: thêm `api.test.js` (15 ca) và 9 ca E2E cho luồng AI. Tổng: 36 unit + 15 API + 100 E2E pass.
+
 ## v4.0 · 29/11/2026 · Viết lại thành app SOS độc lập + QA mobile
 
 ### Đã bỏ

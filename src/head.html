@@ -45,7 +45,9 @@ h2{font-family:var(--f-display);font-size:24px;line-height:1.2;margin:0 0 4px;le
 .ctx{display:grid;gap:10px;margin-bottom:16px}
 .ctx-row{display:grid;gap:6px}
 .ctx-l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ctx .seg{flex-wrap:wrap;overflow:visible}
+.ctx .seg,.seg.mxh{flex-wrap:wrap;overflow:visible}
+.mxh{margin-top:6px}
+.mxh .chip{font-size:13px;font-weight:600}
 .seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
 .seg::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:44px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink)}
@@ -190,6 +192,12 @@ textarea:focus{outline:2px solid var(--primary);outline-offset:0;border-color:tr
 .ffront{background:var(--surface);border:1px solid var(--line);transform:rotateY(180deg)}
 .ffront .fl{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--muted)}
 .ffront p{font-family:var(--f-display);font-size:21px;line-height:1.35;font-weight:700;margin:12px 0 0}
+.aib{margin-left:6px;background:var(--primary)!important;color:var(--on-primary);border-color:var(--primary)!important}
+.ai-state{margin:10px 0 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.ai-state.pending{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.ai-wait{padding:22px 18px;text-align:center;font-weight:600;color:var(--muted)}
+.ai-wait p{margin:0;animation:pulse 1.2s ease-in-out infinite}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

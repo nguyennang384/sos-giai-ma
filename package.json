@@ -1,0 +1,10 @@
+{
+  "name": "sos-giai-ma",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "bash src/build.sh",
+    "test": "node qa_output/TEST_SUITE_AUTOMATION/unit.test.js && node qa_output/TEST_SUITE_AUTOMATION/api.test.js",
+    "test:e2e": "node qa_output/TEST_SUITE_AUTOMATION/e2e.test.js"
+  }
+}
